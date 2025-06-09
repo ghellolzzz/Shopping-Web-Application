@@ -2,3 +2,26 @@ const { EMPTY_RESULT_ERROR, UNIQUE_VIOLATION_ERROR, DUPLICATE_TABLE_ERROR } = re
 const reviewsModel = require('../models/reviews');
 
 
+
+// Create a new review
+module.exports.createReview = function (req, res) {
+   const memberId = req.user.memberId; 
+
+    const productId = req.body.product_id;
+    const rating = req.body.rating;
+    const reviewText = req.body.review_text;
+    console.log('review controller triggered 1')
+
+    return reviewsModel
+        .createReview(memberId, productId, rating, reviewText)
+        .then(function () {
+            return res.sendStatus(201);
+        })
+        .catch(function (error) { 
+            console.error(error);
+            if (error.message === 'You have already reviewed this product') {
+                return res.status(400).json({ error: error.message });
+            }
+            return res.status(500).json({ error: error.message });
+        });
+};

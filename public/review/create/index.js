@@ -66,3 +66,66 @@ window.addEventListener('DOMContentLoaded', function () {
             console.error(error);
         });
 });
+
+
+
+
+
+window.addEventListener('DOMContentLoaded', function () {
+    const form = document.querySelector('form'); // Only one form
+
+    form.onsubmit = function (e) {
+        e.preventDefault(); // Prevent default form behavior
+
+        const productId = form.querySelector('fieldset input[name=productId]').value;
+        const rating = form.querySelector('fieldset input[name=rating]').value;
+        const reviewText = form.querySelector('fieldset textarea[name=reviewText]').value;
+
+        const allInput = form.querySelectorAll('input, textarea, button[type=submit]');
+        // Disable inputs
+        allInput.forEach((input) => {
+            input.disabled = true;
+        });
+
+        const token = localStorage.getItem('token');
+
+        return fetch('/reviews', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                product_id: parseInt(productId),   // assuming it's an integer
+                rating: parseInt(rating),
+                review_text: reviewText
+            }),
+        })
+            .then(function (response) {
+                if (response.status !== 201) return response.json();
+
+                // If successful:
+                allInput.forEach((input) => {
+                    if (input.type !== 'submit') input.value = '';
+                });
+                document.querySelector('#review-product-id').textContent = '';
+                alert(` Review created for product ${productId}!`);
+                return null;
+            })
+            .then(function (body) {
+                if (!body) return;
+                alert(` ${body.error}`);
+            })
+            .catch(function (err) {
+                console.error(" Fetch failed:", err);
+                alert(" Something went wrong.");
+            })
+            .finally(function () {
+                // Re-enable inputs
+                allInput.forEach((input) => {
+                    input.disabled = false;
+                });
+            });
+    };
+});
+
