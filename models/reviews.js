@@ -1,8 +1,8 @@
 const { query } = require('../database');
 const { EMPTY_RESULT_ERROR, SQL_ERROR_CODE, UNIQUE_VIOLATION_ERROR } = require('../errors');
 
+//create review
 module.exports.createReview = function create (memberId,productId,rating,reviewText){
-      console.log('review model trieggered')
     return query('CALL create_review($1, $2, $3, $4)', [memberId,productId,rating,reviewText])
     
     .then(()=>console.log('Review created'))
@@ -14,3 +14,11 @@ module.exports.createReview = function create (memberId,productId,rating,reviewT
     })
   
 }
+
+//get alll reviews
+module.exports.getReviews = function getReviews(memberId){
+    return query('SELECT * FROM get_reviews($1)',[memberId])
+        .then(result=>result.rows)
+        .catch(error=>{throw error})
+}
+

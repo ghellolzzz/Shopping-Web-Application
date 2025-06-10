@@ -12,8 +12,11 @@ const router = express.Router();
 
 
 router.use(jwtMiddleware.verifyToken);
+
 router.post('/',reviewsController.createReview);
-console.log('reeview controller triggered')
+
+router.get('/',reviewsController.getReviewsByMemberId)
+
 
 
 

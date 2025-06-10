@@ -16,6 +16,7 @@ function fetchUserReviews() {
 
 			if (body.error) throw new Error(body.error);
 			const reviews = body.reviews;
+			
 			const reviewContainerDiv = document.querySelector('#review-container');
 			
 			reviews.forEach(function (review) {
@@ -26,13 +27,14 @@ function fetchUserReviews() {
 				for (let i = 0; i < review.rating; i++) {
 					ratingStars += '⭐';
 				}
+				
 
 				reviewDiv.innerHTML = `
 					<h3>Review ID: ${review.id}</h3>
-					<p>Product Name: ${review.productName}</p>
+					<p>Product Name: ${review.productname}</p>
 					<p>Rating: ${ratingStars}</p>
-					<p>Review Text: ${review.reviewText}</p>
-					<p>Last Updated: ${review.lastUpdatedDate ? new Date(review.lastUpdatedDate).toLocaleString()  : ""}</p>
+					<p>Review Text: ${review.reviewtext}</p>
+					<p>Last Updated: ${review.lastupdateddate ? new Date(review.lastupdateddate).toLocaleString()  : ""}</p>
 					<button class="update-button">Update</button>
 					<button class="delete-button">Delete</button>
 				`;

@@ -25,3 +25,21 @@ module.exports.createReview = function (req, res) {
             return res.status(500).json({ error: error.message });
         });
 };
+
+//get allr eviews
+module.exports.getReviewsByMemberId = function(req,res){
+    const member_id = req.user.memberId;
+
+    return reviewsModel.getReviews(member_id)
+        .then(function(result){
+            return res.json({reviews:result})
+        })
+        .catch(function(error){
+            console.error(error)
+            if(error instanceof EMPTY_RESULT_ERROR){
+                return res.status(404).json({error:'no reviews found'})
+            }
+            return res.status(500).json({error:error.message})
+        })
+        
+}

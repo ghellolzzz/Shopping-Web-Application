@@ -72,10 +72,10 @@ window.addEventListener('DOMContentLoaded', function () {
 
 
 window.addEventListener('DOMContentLoaded', function () {
-    const form = document.querySelector('form'); // Only one form
+    const form = document.querySelector('form');
 
     form.onsubmit = function (e) {
-        e.preventDefault(); // Prevent default form behavior
+        e.preventDefault(); 
 
         const productId = form.querySelector('fieldset input[name=productId]').value;
         const rating = form.querySelector('fieldset input[name=rating]').value;
