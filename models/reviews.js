@@ -31,3 +31,12 @@ module.exports.updateReview = function updateReview(memberId,reviewId,rating,rev
         })
 }
 
+//delete review by id 
+module.exports.deleteReview= function deleteReview(memberId,reviewId){
+    return query('CALL delete_review($1,$2)',[memberId,reviewId])
+        .then(()=>console.log('review deleted'))
+        .catch(error=>{
+            throw error
+        })
+}
+

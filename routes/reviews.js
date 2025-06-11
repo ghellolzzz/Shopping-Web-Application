@@ -19,5 +19,7 @@ router.get('/',reviewsController.getReviewsByMemberId)
 
 router.put('/:review_id',reviewsController.updateReview)
 
+router.delete('/:review_id',reviewsController.deleteReview)
+
 
 module.exports = router;

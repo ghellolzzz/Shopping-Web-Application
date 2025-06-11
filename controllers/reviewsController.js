@@ -60,3 +60,18 @@ module.exports.updateReview= function(req,res){
             return res.status(500).json({error:error.message})
         })
 }
+
+//delete review by id
+module.exports.deleteReview = function(req,res){
+    const member_id = req.user.memberId;
+    const reviewId=req.params.review_id;
+
+    return reviewsModel.deleteReview(member_id,reviewId)
+        .then(function(){
+            return res.sendStatus(200)
+        })
+        .catch(function(error){
+            console.error(error)
+            return res.status(500).json({error:error.message})
+        })
+}

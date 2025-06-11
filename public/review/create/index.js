@@ -82,13 +82,14 @@ window.addEventListener('DOMContentLoaded', function () {
         const reviewText = form.querySelector('fieldset textarea[name=reviewText]').value;
 
         const allInput = form.querySelectorAll('input, textarea, button[type=submit]');
-        // Disable inputs
-        allInput.forEach((input) => {
-            input.disabled = true;
-        });
+        
 
         const token = localStorage.getItem('token');
 
+        if(!productId||!rating||!reviewText){
+            alert('Fill up the required fields!')
+            return
+        }
         return fetch('/reviews', {
             method: 'POST',
             headers: {
