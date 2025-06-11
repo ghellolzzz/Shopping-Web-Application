@@ -10,7 +10,7 @@ module.exports.createReview = function (req, res) {
     const productId = req.body.product_id;
     const rating = req.body.rating;
     const reviewText = req.body.review_text;
-    console.log('review controller triggered 1')
+   
 
     return reviewsModel
         .createReview(memberId, productId, rating, reviewText)
@@ -26,7 +26,7 @@ module.exports.createReview = function (req, res) {
         });
 };
 
-//get allr eviews
+//get all eviews
 module.exports.getReviewsByMemberId = function(req,res){
     const member_id = req.user.memberId;
 
@@ -42,4 +42,21 @@ module.exports.getReviewsByMemberId = function(req,res){
             return res.status(500).json({error:error.message})
         })
         
+}
+
+//update review by id
+module.exports.updateReview= function(req,res){
+    const member_id = req.user.memberId;
+    const reviewId = req.params.review_id;
+    const rating = req.body.rating
+    const reviewText = req.body.review_text
+
+    return reviewsModel.updateReview(member_id,reviewId,rating,reviewText)
+        .then(function(){
+            return res.sendStatus(200)
+        })
+        .catch(function(error){
+            console.error(error)
+            return res.status(500).json({error:error.message})
+        })
 }

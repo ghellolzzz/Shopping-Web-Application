@@ -22,3 +22,12 @@ module.exports.getReviews = function getReviews(memberId){
         .catch(error=>{throw error})
 }
 
+//update review by id
+module.exports.updateReview = function updateReview(memberId,reviewId,rating,reviewText){
+    return query('CALL update_review($1,$2,$3,$4)',[memberId,reviewId,rating,reviewText])
+        .then(()=>console.log('review updated'))
+        .catch(error=>{
+            throw error
+        })
+}
+

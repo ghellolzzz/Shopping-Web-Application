@@ -17,7 +17,7 @@ router.post('/',reviewsController.createReview);
 
 router.get('/',reviewsController.getReviewsByMemberId)
 
-
+router.put('/:review_id',reviewsController.updateReview)
 
 
 module.exports = router;
