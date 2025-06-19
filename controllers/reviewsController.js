@@ -75,3 +75,21 @@ module.exports.deleteReview = function(req,res){
             return res.status(500).json({error:error.message})
         })
 }
+
+//get reviews by product id
+module.exports.getReviewsByProduct = function(req,res){
+     const productId = parseInt(req.params.productId)
+     console.log("Parsed productId:", productId);
+
+    return reviewsModel.getReviewsByProduct(productId)
+        .then(function(result){
+            return res.json({reviews:result})  
+        })
+        .catch(function(error){
+            console.error(error)
+            if(error instanceof EMPTY_RESULT_ERROR){
+                return res.status(404).json({error:'no reviews found'})
+            }
+            return res.status(500).json({error:error.message})
+        })
+}

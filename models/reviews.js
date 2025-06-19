@@ -40,3 +40,10 @@ module.exports.deleteReview= function deleteReview(memberId,reviewId){
         })
 }
 
+//get reviews by product id
+module.exports.getReviewsByProduct= function getReviewsByProduct(productId){
+    return query('SELECT * FROM get_reviews_by_product($1)',[productId])
+        .then(result=>result.rows)
+        .catch(error=>{throw error})
+}
+

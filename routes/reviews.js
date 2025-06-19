@@ -21,5 +21,9 @@ router.put('/:review_id',reviewsController.updateReview)
 
 router.delete('/:review_id',reviewsController.deleteReview)
 
+router.get('/product/:productId', reviewsController.getReviewsByProduct);     // GET /reviews/product/123
+  // GET /reviews/member/456
+
+
 
 module.exports = router;

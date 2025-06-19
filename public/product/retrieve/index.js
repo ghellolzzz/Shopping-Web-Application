@@ -52,7 +52,7 @@ function fetchProduct(productId) {
 function fetchProductReviews(productId) {
     const token = localStorage.getItem("token");
     
-    let url = `/reviews?productId=${productId}`;
+    let url = `/reviews/product/${productId}`;
 
     return fetch(url, {
         headers: {
@@ -79,8 +79,8 @@ function fetchProductReviews(productId) {
                 reviewDiv.innerHTML += `            
                     <h3>Member Username: ${review.username}</h3>
                     <p>Rating: ${ratingStars}</p>
-                    <p>Review Text: ${review.reviewText}</p>
-                    <p>Last Updated: ${review.lastUpdatedDate ? new Date(review.lastUpdatedDate).toLocaleString():""} </p>
+                    <p>Review Text: ${review.reviewtext}</p>
+                    <p>Last Updated: ${review.lastupdateddate ? new Date(review.lastupdateddate).toLocaleString():""} </p>
                 `;
 
                 reviewsContainer.appendChild(reviewDiv);        
