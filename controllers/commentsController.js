@@ -8,7 +8,7 @@ module.exports.createComment=function(req,res){
     const commentText=req.body.commentText
 
     return commentsModel.createCommment(memberId,reviewId,commentText)
-        .ther(function(){
+        .then(function(){
             return res.sendStatus(201)
         })
         .catch(function(error){
@@ -27,7 +27,7 @@ module.exports.getComments = function(req,res){
 
     return commentsModel.getComments(reviewId)
         .then(function(result){
-            return res.json({reviews:result})
+            return res.json({comments:result})
         })
         .catch(function(error){
             console.error(error)

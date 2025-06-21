@@ -51,6 +51,7 @@ function fetchProduct(productId) {
 
 function fetchProductReviews(productId) {
     const token = localStorage.getItem("token");
+    let currentmemberId = parseInt(localStorage.getItem("memberId"))
     
     let url = `/reviews/product/${productId}`;
 
@@ -65,6 +66,8 @@ function fetchProductReviews(productId) {
         .then(function (body) {
             if (body.error) throw new Error(body.error);
             const reviews = body.reviews;
+            console.log(reviews)
+           
 
             const reviewsContainer = document.querySelector('#reviews-container');
 
@@ -81,7 +84,116 @@ function fetchProductReviews(productId) {
                     <p>Rating: ${ratingStars}</p>
                     <p>Review Text: ${review.reviewtext}</p>
                     <p>Last Updated: ${review.lastupdateddate ? new Date(review.lastupdateddate).toLocaleString():""} </p>
+                    <h5>Comments</h5>
                 `;
+
+                //comment section
+                const commentSection = document.createElement('div')
+                commentSection.classList.add('comment-section')
+                reviewDiv.appendChild(commentSection)
+
+                fetch(`/comments/${review.reviewId}`,{
+                    headers:{
+                        Authorization:`Bearer ${token}`
+                    }
+                })
+                    .then(res=>res.json())
+                    .then(data=>{
+                        
+                        const commentList = document.createElement('ul')
+                        let userCommented = false
+                        console.log(data.comments)
+
+                        data.comments.forEach(comment=>{
+                            const li = document.createElement('li')
+                            let commentHtml = `<strong>${comment.username}:</strong>${comment.commentText}`
+
+                            if(comment.memberId==currentmemberId){
+                                userCommented=true
+                                commentHtml+=`<button data-id="${comment.commentId}" class ="delete-comment-btn">Delete</button>`
+                            }
+
+                            li.innerHTML=commentHtml
+                            commentList.appendChild(li)
+                        })
+                        commentSection.appendChild(commentList)
+
+                        //handling delete button
+                        const  deleteButtons = commentSection.querySelectorAll('.delete-comment-btn')
+                        for(let i =0;i<deleteButtons.length;i++){
+                            deleteButtons[i].addEventListener('click',function(){
+                                const commentId = this.getAttribute('data-id')
+                                if(confirm("Are you sure you want to delete this comment?")){
+
+                                    fetch(`/comments/${commentId}`,{
+                                        method:"DELETE",
+                                        headers:{
+                                            Authorization:`Bearer ${token}`
+                                        }
+                                    })
+                                    .then(res=>{
+                                        if(!res.ok){
+                                            return res.json().then(data=>{
+                                                throw new Error (data.error || 'Failed to delete comment')
+                                            })
+                                        }
+                                        alert('Comment deleted successfully')
+                                        location.reload()
+                                    })
+                                    .catch(err=>alert(err.message))
+                                }
+
+                            })
+                            
+                        }
+
+                         if(review.memberId !==currentmemberId &&!userCommented){
+                            const commentForm = document.createElement('form')
+                            commentForm.innerHTML = `
+                            <textarea name="commentText" rows="2" cols="30" placeholder="Write your comment..." required></textarea>
+                            <button type="submit">Post Comment</button>`
+
+                             commentForm.addEventListener('submit',function(e){
+                        e.preventDefault()
+                        const commentText =commentForm.commentText.value
+
+                        fetch(`/comments`,{
+                            method:'POST',
+
+                            headers:{
+                                'Content-Type':'application/json',
+                                Authorization:`Bearer ${token}`
+                            },
+
+                            body:JSON.stringify({
+                                reviewId:review.reviewId,
+                                commentText:commentText
+                            })
+
+
+                        })
+                        .then(res=>{
+                            if(!res.ok){
+                                return res.json().then(data=>{
+                                    throw new Error(data.error ||'failed to post comment')
+                                })
+                            }
+                            return alert('You have commented successfully')
+                        })
+                        .then(()=>location.reload())
+                        .catch(err=>alert(err.message))
+                    })
+                    
+                    reviewDiv.append(commentForm)
+                }
+                        
+                })
+0
+                   
+
+                   
+
+
 
                 reviewsContainer.appendChild(reviewDiv);        
             });

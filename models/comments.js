@@ -3,7 +3,7 @@ const { EMPTY_RESULT_ERROR, SQL_ERROR_CODE, UNIQUE_VIOLATION_ERROR } = require('
 
 //create comment
 module.exports.createCommment = function createCommment(memberId,reviewId,commentText){
-    return query('CALL create_review($1,$2,$3)',[memberId,reviewId,commentText])
+    return query('CALL create_comment($1,$2,$3)',[memberId,reviewId,commentText])
         .then(()=>console.log('comment created'))
         .catch(error=>{
             throw error
@@ -21,7 +21,7 @@ module.exports.getComments= function getComments(reviewId){
 
 //delete comment
 module.exports.deleteComment = function deleteComment(memberId,reviewId){
-    return query('CALL delete_review($1,$2)',[memberId,reviewId])
+    return query('CALL delete_comment($1,$2)',[memberId,reviewId])
         .then(result=>result.rows)
         .catch(error=>{
             throw error

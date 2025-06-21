@@ -15,7 +15,7 @@ router.post('/',commentsController.createComment)
 
 router.get('/:reviewId',commentsController.getComments)
 
-router.delete(':commentId',commentsController.deleteComment)
+router.delete('/:commentId',commentsController.deleteComment)
 
 
 module.exports = router;
