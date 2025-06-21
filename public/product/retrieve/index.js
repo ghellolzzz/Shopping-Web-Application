@@ -66,10 +66,15 @@ function fetchProductReviews(productId) {
         .then(function (body) {
             if (body.error) throw new Error(body.error);
             const reviews = body.reviews;
+          
             console.log(reviews)
            
 
-            const reviewsContainer = document.querySelector('#reviews-container');
+            const reviewsContainer = document.querySelector('#reviews-container')
+              if(reviews.length==0){
+                reviewsContainer.innerHTML="<p>❌No reviews found for this product..❌</p>"
+                return
+            }
 
             reviews.forEach(function (review) {
                 const reviewDiv = document.createElement('div');
@@ -100,9 +105,10 @@ function fetchProductReviews(productId) {
                     .then(res=>res.json())
                     .then(data=>{
                         
+                        
                         const commentList = document.createElement('ul')
                         let userCommented = false
-                        console.log(data.comments)
+                        
 
                         data.comments.forEach(comment=>{
                             const li = document.createElement('li')
@@ -146,7 +152,7 @@ function fetchProductReviews(productId) {
                             })
                             
                         }
-
+                        //handling the comment form
                          if(review.memberId !==currentmemberId &&!userCommented){
                             const commentForm = document.createElement('form')
                             commentForm.innerHTML = `
