@@ -1,0 +1,75 @@
+.instructions {
+    background-color: #fff3cd;
+    border-left: 6px solid #ffeeba;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}      
+
+h1, h2 {
+    color: #333;
+}
+
+form.search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #f8f8f8;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+form.search label {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    min-width: 150px;
+}
+
+form.search input,
+form.search select {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+form.search button {
+    height: 30px;
+    padding: 8px 16px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 20px;
+}
+
+form.search button:hover {
+    background-color: #0056b3;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+table th,
+table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+table th {
+    background-color: #f0f0f0;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#sales-table {
+    margin-top: 10px;
+}

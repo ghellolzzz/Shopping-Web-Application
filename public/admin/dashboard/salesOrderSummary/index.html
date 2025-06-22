@@ -7,6 +7,8 @@
     <script src="./index.js" type="text/javascript"></script>
     <script src="../../authAdmin.js" defer></script>
     <script src="../../headerAdmin.js" defer></script>
+     <link href="./index.css" rel="stylesheet" />
+    
 </head>
 
 <body>
@@ -18,21 +20,98 @@
         You can change the section code here to modify the layout or content 
         of the sales order summary as needed.
         -->
+        <div class="instructions">
+            <strong>How to Use:</strong>
+            <ul>
+                <li>Use the filter form below to search sales data based on gender, product type, age range, and date range.</li>
+                <li>Select how you want the results to be sorted: by total spent, order count, or latest order.</li>
+                <li>Click the <strong>Search</strong> button to retrieve and display the summary in the table.</li>
+                <li>The table will show each customer's summary, including total orders and amount spent.</li>
+            </ul>
+        </div>
+        
         <h1>Sales Order Summary</h1>
         <div>
-            <form class="search">
+            <form id="filter-form" class="search">
                 <!--
                 You can add form-related code here, including HTML form elements such as <form>, <input>, <label>, <button>, etc., 
                 to create a suitable user input interface. 
                 -->
+
+                <label>
+                    Gender:
+                    <select name="p_gender">
+                        <option value ="">All</option>
+                        <option value ="M">Male</option>
+                        <option value = "F">Female</option>
+                    </select>
+                </label>
+
+                <label>
+                    Product Type:
+                    <input type ="text" name="p_product_type" placeholder="e.g. Electronics"/>
+                </label>
+
+                <label>
+                    Min Age:
+                    <input type ="number" name = "p_min_age" min = "0"/>
+
+                </label>
+
+                <label>
+                    Max Age:
+                    <input type ="number" name ="p_max_age" min ="0"/>
+
+                </label>
+
+                <label>
+                    Start Date:
+                    <input type ="date" name ="p_start_date"/>
+                </label>
+
+                <label>
+                    End Date:
+                    <input type="date" name ="p_end_date"/>
+                </label>
+
+                <label>
+                    Sort By:
+                <select name="p_sort_by">
+                    <option value="total_spent">Total Spent</option>
+                    <option value="order_count">Order Count</option>
+                    <option value="latest_order">Latest Order</option>
+                </select>
+                </label>
+
+                <label>
+                Sort Order:
+                <select name="p_sort_order">
+                    <option value="DESC">Descending</option>
+                    <option value="ASC">Ascending</option>
+                </select>
+                </label>
+                
                 <button type="submit">Search</button>
             </form>
         </div>
         <h1>Sale Orders Table</h1>
-        <table border="1">
+        <table id ="sales-table" border="1">
             <!--             
             You can add table code here to display structured data in rows and columns.
             -->
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Gender</th>
+                    <th>Age Group</th>
+                    <th>Total Orders</th>
+                    <th>Total Quantity</th>
+                    <th>Total Spent</th>
+                    <th>Latest Order</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data rows are inserted here -->
         </table>
     </section>
 </body>
