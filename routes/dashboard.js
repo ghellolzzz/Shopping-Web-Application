@@ -9,7 +9,7 @@ const router = express.Router();
 
 router.use(jwtMiddleware.verifyToken, jwtMiddleware.verifyIsAdmin);
 
-router.get('/salesOrderSummary', membersController.retrieveSalesOrderSummary);
+router.get('/salesOrderSummary', membersController.retrieveAllSummary);
 
 
 

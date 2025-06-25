@@ -1,6 +1,7 @@
 const { EMPTY_RESULT_ERROR, UNIQUE_VIOLATION_ERROR, DUPLICATE_TABLE_ERROR } = require('../errors');
 const saleOrdersModel = require('../models/saleOrders');
 const membersModel = require('../models/members');
+const { max } = require('pg/lib/defaults');
 
 module.exports.retrieveAll = function (req, res) {
     let memberId = req.user.memberId;
@@ -26,3 +27,4 @@ module.exports.retrieveAll = function (req, res) {
         });
 
 }
+

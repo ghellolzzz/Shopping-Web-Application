@@ -12,4 +12,7 @@ router.use(jwtMiddleware.verifyToken);
 router.get('/', saleOrdersController.retrieveAll);
 
 
+
+
+
 module.exports = router;

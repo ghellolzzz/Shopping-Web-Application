@@ -77,7 +77,27 @@ module.exports.login = function (req, res, next) {
         });
 };
 
-module.exports.retrieveSalesOrderSummary = function (req, res) {
+module.exports.retrieveAllSummary= function(req,res){
+    const gender = req.query.gender
+    const productType = req.query.productType
+    const minAge = req.query.minAge
+    const maxAge = req.query.maxAge
+    const startDate = req.query.startDate
+    const endDate = req.query.endDate
+    const sortBy = req.query.sortBy
+    const sortOrder = req.query.sortOrder
 
-}
+    return memberModel.retrieveAllSummary(gender,productType,minAge,maxAge,startDate,endDate,sortBy,sortOrder)
+        .then(function(summary){
+            return res.json({summary:summary})
+        })
+        .catch(function(error){
+            console.error(error)
 
+            if(error){
+                return res.status(404).json({error:error.message})
+            }
+
+            return res.status(500).json({error:error.message})
+        })
+}       

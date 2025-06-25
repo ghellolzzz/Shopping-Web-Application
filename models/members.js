@@ -23,7 +23,37 @@ module.exports.retrieveByUsername = function retrieveByUsername(username) {
     });
 };
 
-module.exports.retrieveSalesOrderSummary = function retrieveSalesOrderSummary() {
+module.exports.retrieveAllSummary = function retrieveAllSummary(
+    gender,
+    productType,
+    minAge,
+    maxAge,
+    startDate,
+    endDate,
+    sortBy='total_spent',
+    sortOrder ='DESC'
 
-};
+)
+{
+    const sql=`SELECT * FROM get_sale_order_summary($1,$2,$3,$4,$5,$6,$7,$8);`
+
+    const params = [
+        gender || null,
+        productType ||null,
+        minAge ? parseInt(minAge): null,
+        maxAge ? parseInt(maxAge):null,
+        startDate || null,
+        endDate ||null,
+        sortBy || null,
+        sortOrder || null
+    ]
+    return query ( sql,params)
+        .then(function(result){
+            const rows = result.rows
+            if(rows.length==0){
+                throw new Error('No sale order summary found')
+            }
+            return rows
+        })
+}
 
