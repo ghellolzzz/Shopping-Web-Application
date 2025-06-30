@@ -41,14 +41,22 @@ window.addEventListener('DOMContentLoaded', function () {
                 statusCell.textContent = saleOrder.status;
                 const viewProductButton = document.createElement("button");
                 viewProductButton.textContent = "Create Review";
-                viewProductButton.addEventListener('click', function () {
-                    const reviewProductSpan = document.querySelector("#review-product-id");
-                    reviewProductSpan.innerHTML = saleOrder.name;
-                    const productIdInput = document.querySelector("input[name='productId']");
-                    productIdInput.value = saleOrder.productId;                    
+                
+                if (saleOrder.status !== 'COMPLETED') {
+                    viewProductButton.disabled = true;
+                    viewProductButton.style.opacity = 0.5;
+                    viewProductButton.title = "You can only review completed orders."
+                    viewProductButton.addEventListener('click', () => {
+                    alert("You can only review products from completed orders.")
                 });
-                createReviewCell.appendChild(viewProductButton);
+            }   else {
+                    viewProductButton.addEventListener('click', () => {
+                        document.querySelector("#review-product-id").textContent = saleOrder.name
+                        document.querySelector("input[name='productId']").value = saleOrder.productId
+                });
+            }
 
+            createReviewCell.appendChild(viewProductButton);
                 row.appendChild(nameCell);
                 row.appendChild(descriptionCell);
                 row.appendChild(imageUrlCell);                
