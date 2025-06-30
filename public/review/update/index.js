@@ -40,7 +40,10 @@ window.addEventListener('DOMContentLoaded', function () {
             if(response.ok){
                 alert('Review updated successfully!')
                 form.querySelector("select[name=rating]").value = "";
-                form.querySelector("textarea[name=reviewText]").value = "";
+                form.querySelector("textarea[name=reviewText]").value = ""
+                
+
+
             }
             
             else{

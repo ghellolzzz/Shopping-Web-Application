@@ -26,6 +26,7 @@ window.addEventListener('DOMContentLoaded', function () {
             if(response.ok){
                 alert('Review deleted successfully!')
                 
+                
             }
 
             else{

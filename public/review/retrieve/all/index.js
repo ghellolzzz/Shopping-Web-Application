@@ -48,6 +48,7 @@ function fetchUserReviews() {
 					localStorage.setItem("reviewId", review.id);
 					window.location.href = `/review/delete`;
 				});
+				
 
 				reviewContainerDiv.appendChild(reviewDiv);
 			});
