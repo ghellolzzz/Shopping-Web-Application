@@ -69,7 +69,7 @@ function fetchProductReviews(productId) {
           
             console.log(reviews)
            
-
+            //if no reviews are found
             const reviewsContainer = document.querySelector('#reviews-container')
               if(reviews.length==0){
                 reviewsContainer.innerHTML="<p>❌No reviews found for this product..❌</p>"
@@ -109,11 +109,11 @@ function fetchProductReviews(productId) {
                         const commentList = document.createElement('ul')
                         let userCommented = false
                         
-
+                        //rendering each comment
                         data.comments.forEach(comment=>{
                             const li = document.createElement('li')
                             let commentHtml = `<strong>${comment.username}:</strong>${comment.commentText}`
-
+                            //if the comment is by the current member id,then delete button is shown
                             if(comment.memberId==currentmemberId){
                                 userCommented=true
                                 commentHtml+=`<button data-id="${comment.commentId}" class ="delete-comment-btn">Delete</button>`

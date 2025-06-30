@@ -17,6 +17,8 @@ window.addEventListener('DOMContentLoaded', function () {
 
         const params = new URLSearchParams();
 
+        
+        //collect filter values from the form
         const gender = form.p_gender.value;
         const productType = form.p_product_type.value;
         const minAge = form.p_min_age.value;
@@ -26,6 +28,7 @@ window.addEventListener('DOMContentLoaded', function () {
         const sortBy = form.p_sort_by.value;
         const sortOrder = form.p_sort_order.value;
 
+        // adds the non-e,pty values as url query parameters
         if (gender) params.append("gender", gender);
         if (productType) params.append("productType", productType);
         if (minAge) params.append("minAge", minAge);
@@ -53,7 +56,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
            
             console.log(data)
-
+            //Populare each row of the table with summary data
             data.forEach(row => {
                 const tr = document.createElement("tr");
                 tr.innerHTML = `
@@ -76,7 +79,7 @@ window.addEventListener('DOMContentLoaded', function () {
         })
         .catch(error => {
             console.error("Fetch error:", error);
-            table.innerHTML = `<tr><td colspan="7">No such record found</td></tr>`;
+            table.innerHTML = `<tr><td colspan="7">No such record found</td></tr>` // show the message if the data is not found
         });
     }
 
@@ -96,8 +99,9 @@ window.addEventListener('DOMContentLoaded', function () {
         if (!response.ok) throw new Error("Chart data fetch failed")
         return await response.json();
     }
-
+    //Render a bar chart using chart.js based on the data and chart type
     function renderChart(data, type) {
+        //Determine the labels and values for the chart
         const labels = data.map(row => type === "categories" ? row.category : row.productName)
         const values = data.map(row => parseInt(row.totalQuantity))
 
@@ -119,19 +123,19 @@ window.addEventListener('DOMContentLoaded', function () {
             },
             options: {
                 responsive: true,
-                indexAxis: type === "top-products" ? "y" : "x",
+                indexAxis: type === "top-products" ? "y" : "x",// Horizontal bars for top-products
                 scales: {
                     x: {
                         title: {
                             display: true,
-                            text: type === "categories" ? "Category" : "Quantity"
+                            text: type === "categories" ? "Category" : "Quantity"//adjust  x-axis label based on chart
                         },
                          beginAtZero: true 
                     },
                     y: {
                         title: {
                             display: true,
-                            text: type==="top-products" ? "Product":"Quantity"
+                            text: type==="top-products" ? "Product":"Quantity"//adjust y-axis label
                         },
                         
                     }
@@ -139,7 +143,7 @@ window.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
-
+    //Retrievees dropdown selection changes to load the corresponding chart
     document.getElementById("chart-select").addEventListener("change", async function (e) {
         const type = e.target.value;
         try {
@@ -150,7 +154,7 @@ window.addEventListener('DOMContentLoaded', function () {
         }
     })
 
-   
+   //load the default chart on the page load
     (async function loadDefaultChart() {
         try {
             const defaultChartData = await fetchChartData("categories")
