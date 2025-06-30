@@ -57,3 +57,17 @@ module.exports.retrieveAllSummary = function retrieveAllSummary(
         })
 }
 
+module.exports.retrievePopularCategories=function retrievePopularCategories(){
+    const sql = 'SELECT * FROM get_popular_categories()'
+    return query(sql)
+        .then(result=>result.rows)
+}
+
+module.exports.retrieveTop10SellingProducts= function retrieveTop10SellingProducts(limit){
+    const sql = 'SELECT * FROM get_top_selling_products($1)'
+    return query(sql,[limit])
+        .then(result=>result.rows)
+
+}
+
+

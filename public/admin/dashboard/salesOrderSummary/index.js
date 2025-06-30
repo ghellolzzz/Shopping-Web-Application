@@ -2,15 +2,18 @@
 // you can modify the code to suit your needs
 window.addEventListener('DOMContentLoaded', function () {
     const token = localStorage.getItem("token");
-    const form = document.querySelector("#filter-form"); // more precise selector
-    const table = document.querySelector("#sales-table tbody"); // target <tbody> for rows
+    const form = document.querySelector("#filter-form"); 
+    const table = document.querySelector("#sales-table tbody"); 
+    const chartCtx = document.getElementById('salesChart').getContext('2d');
+    let currentChart = null;
 
-    // Load table with default data (no filters)
+
+   
     fetchSalesOrderSummary();
 
     // Handle form submit
     form.addEventListener("submit", function (event) {
-        event.preventDefault(); // stop form from reloading the page
+        event.preventDefault(); 
 
         const params = new URLSearchParams();
 
@@ -36,7 +39,7 @@ window.addEventListener('DOMContentLoaded', function () {
     });
 
     function fetchSalesOrderSummary(queryParams = "") {
-        table.innerHTML = ""; // clear old rows
+        table.innerHTML = ""; 
 
         fetch(`/dashboard/salesOrderSummary?${queryParams}`, {
             headers: {
@@ -48,35 +51,117 @@ window.addEventListener('DOMContentLoaded', function () {
             if (body.error) throw new Error(body.error);
             const data = body.summary;
 
-            if (!data || data.length === 0) {
-                table.innerHTML = `<tr><td colspan="7">No results found</td></tr>`;
-                return;
-            }
+           
             console.log(data)
 
             data.forEach(row => {
                 const tr = document.createElement("tr");
                 tr.innerHTML = `
                   <td>${row.username}</td>
-<td>${row.gender}</td>
-<td>${row.ageGroup}</td>
-<td>${parseInt(row.totalOrders)}</td>
-<td>${parseInt(row.totalQuantity)}</td>
-<td>$${parseFloat(row.totalSpent).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
-<td>${new Date(row.latestOrder).toLocaleString('en-SG', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit'
-})}</td>
+                  <td>${row.gender}</td>
+                  <td>${row.ageGroup}</td>
+                  <td>${parseInt(row.totalOrders)}</td>
+                  <td>${parseInt(row.totalQuantity)}</td>
+                  <td>$${parseFloat(row.totalSpent).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                  <td>${new Date(row.latestOrder).toLocaleString('en-SG', {
+                     year: 'numeric',
+                     month: 'short',
+                     day: 'numeric',
+                     hour: '2-digit',
+                     minute: '2-digit'
+                 })}</td>
                 `;
                 table.appendChild(tr);
             });
         })
         .catch(error => {
             console.error("Fetch error:", error);
-            table.innerHTML = `<tr><td colspan="7">An error occurred while loading data.</td></tr>`;
+            table.innerHTML = `<tr><td colspan="7">No such record found</td></tr>`;
         });
     }
-});
+
+    async function fetchChartData(type) {
+
+        const chartEndpoints = {
+            "categories": "/dashboard/popular-categories",
+            "top-products": "/dashboard/top-selling-products?limit=10"
+        };
+
+        const response = await fetch(chartEndpoints[type], {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) throw new Error("Chart data fetch failed")
+        return await response.json();
+    }
+
+    function renderChart(data, type) {
+        const labels = data.map(row => type === "categories" ? row.category : row.productName)
+        const values = data.map(row => parseInt(row.totalQuantity))
+
+
+
+        if (currentChart) currentChart.destroy();
+
+        currentChart = new Chart(chartCtx, {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [{
+                    label: "Quantity Sold",
+                    data: values,
+                    backgroundColor: 'rgba(213, 86, 53)',
+                    borderColor: 'rgba(0, 0, 0 )',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                indexAxis: type === "top-products" ? "y" : "x",
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: type === "categories" ? "Category" : "Quantity"
+                        },
+                         beginAtZero: true 
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: type==="top-products" ? "Product":"Quantity"
+                        },
+                        
+                    }
+                }
+            }
+        });
+    }
+
+    document.getElementById("chart-select").addEventListener("change", async function (e) {
+        const type = e.target.value;
+        try {
+            const chartData = await fetchChartData(type)
+            renderChart(chartData, type)
+        } catch (err) {
+            console.error("Chart fetch/render error:", err)
+        }
+    })
+
+   
+    (async function loadDefaultChart() {
+        try {
+            const defaultChartData = await fetchChartData("categories")
+            renderChart(defaultChartData, "categories")
+        } catch (err) {
+            console.error("Default chart load failed:", err)
+        }
+    })()
+   
+})
+
+
+
+

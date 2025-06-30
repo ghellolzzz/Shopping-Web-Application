@@ -8,6 +8,7 @@
     <script src="../../authAdmin.js" defer></script>
     <script src="../../headerAdmin.js" defer></script>
      <link href="./index.css" rel="stylesheet" />
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
 </head>
 
@@ -27,6 +28,20 @@
                 <li>Select how you want the results to be sorted: by total spent, order count, or latest order.</li>
                 <li>Click the <strong>Search</strong> button to retrieve and display the summary in the table.</li>
                 <li>The table will show each customer's summary, including total orders and amount spent.</li>
+                <li>Available Categories to filter on:
+                    <ul>
+                        <li>Electronics</li>
+                        <li>Furniture</li>
+                        <li>Kitchenware</li>
+                        <li>Groceries</li>
+                        <li>Home Decor</li>
+                        <li>Glassware</li>
+                        <li>Toys</li>
+                        <li>Home Goods</li>
+                        <li>Accessories</li>
+                        <li>Bags</li>
+                    </ul>
+                </li>
             </ul>
         </div>
         
@@ -113,6 +128,18 @@
             <tbody>
                 <!-- Data rows are inserted here -->
         </table>
+
+        <h2>Sales Charts</h2>
+
+        <div>
+            <label for="chart-select">Select Chart:</label>
+                <select id="chart-select">
+                    <option value="categories">Popular Product Categories</option>
+                    <option value="top-products">Top-Selling Products</option>
+                </select>
+        </div>
+
+        <canvas id="salesChart" width="800" height="400"></canvas>
     </section>
 </body>
 

@@ -100,4 +100,28 @@ module.exports.retrieveAllSummary= function(req,res){
 
             return res.status(500).json({error:error.message})
         })
-}       
+}
+
+module.exports.retrievePopularCategories=function(req,res){
+    return memberModel.retrievePopularCategories()
+        .then(function(data){
+            return res.json(data)
+        })
+        .catch(function(error){
+            console.error(error)
+            res.status(500).json({error:error.message})
+        })
+}
+
+module.exports.retrieveTopSellingProducts= function(req,res){
+    const limit = parseInt(req.query.limit)||10
+
+    return memberModel.retrieveTop10SellingProducts(limit)
+        .then(function(data){
+            return res.json(data)
+        })
+        .catch(function(error){
+            console.error(error)
+            return res.status(500).json({error:error.message})
+        })
+}

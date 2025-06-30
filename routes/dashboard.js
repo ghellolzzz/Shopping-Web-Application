@@ -11,6 +11,10 @@ router.use(jwtMiddleware.verifyToken, jwtMiddleware.verifyIsAdmin);
 
 router.get('/salesOrderSummary', membersController.retrieveAllSummary);
 
+router.get('/popular-categories', membersController.retrievePopularCategories);
+
+router.get('/top-selling-products', membersController.retrieveTopSellingProducts);
+
 
 
 module.exports = router;
