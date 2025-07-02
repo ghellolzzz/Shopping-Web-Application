@@ -77,31 +77,8 @@ module.exports.login = function (req, res, next) {
         });
 };
 
-module.exports.retrieveAllSummary= function(req,res){
-    const gender = req.query.gender
-    const productType = req.query.productType
-    const minAge = req.query.minAge
-    const maxAge = req.query.maxAge
-    const startDate = req.query.startDate
-    const endDate = req.query.endDate
-    const sortBy = req.query.sortBy
-    const sortOrder = req.query.sortOrder
 
-    return memberModel.retrieveAllSummary(gender,productType,minAge,maxAge,startDate,endDate,sortBy,sortOrder)
-        .then(function(summary){
-            return res.json({summary:summary})
-        })
-        .catch(function(error){
-            console.error(error)
-
-            if(error){
-                return res.status(404).json({error:error.message})
-            }
-
-            return res.status(500).json({error:error.message})
-        })
-}
-
+//getting popular categories
 module.exports.retrievePopularCategories=function(req,res){
     return memberModel.retrievePopularCategories()
         .then(function(data){
@@ -113,6 +90,7 @@ module.exports.retrievePopularCategories=function(req,res){
         })
 }
 
+//getting top selling products
 module.exports.retrieveTopSellingProducts= function(req,res){
     const limit = parseInt(req.query.limit)||10
 
@@ -125,3 +103,22 @@ module.exports.retrieveTopSellingProducts= function(req,res){
             return res.status(500).json({error:error.message})
         })
 }
+//getting sales order summary
+module.exports.getAgeGroupSpending=function(req,res){
+    const gender = req.query.gender
+    const minTotalSpending= req.query.minTotalSpending
+    const minMemberTotalSpending= req.query.minMemberTotalSpending
+    const sortBy =req.query.sortBy||'total_spending'
+    const sortOrder = req.query.sortOrder || 'DESC'
+
+    return memberModel.getAgeGroupSpending(gender||null,minTotalSpending||null,minMemberTotalSpending||null,sortBy,sortOrder)
+        .then(function(data){
+            res.json(data)
+          console.log("Summary from DB:", data)
+        })
+        .catch(function(error){
+            console.error(error)
+            return res.status(500).json({error:error.message})
+        })
+}
+

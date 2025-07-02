@@ -153,6 +153,7 @@ function fetchProductReviews(productId) {
                             
                         }
                         //handling the comment form
+                         //If current user has not commented and is not the reviewer, show comment form
                          if(review.memberId !==currentmemberId &&!userCommented){
                             const commentForm = document.createElement('form')
                             commentForm.innerHTML = `

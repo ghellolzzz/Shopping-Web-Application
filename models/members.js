@@ -23,39 +23,6 @@ module.exports.retrieveByUsername = function retrieveByUsername(username) {
     });
 };
 
-module.exports.retrieveAllSummary = function retrieveAllSummary(
-    gender,
-    productType,
-    minAge,
-    maxAge,
-    startDate,
-    endDate,
-    sortBy='total_spent',
-    sortOrder ='DESC'
-
-)
-{
-    const sql=`SELECT * FROM get_sale_order_summary($1,$2,$3,$4,$5,$6,$7,$8);`
-
-    const params = [
-        gender || null,
-        productType ||null,
-        minAge ? parseInt(minAge): null,
-        maxAge ? parseInt(maxAge):null,
-        startDate || null,
-        endDate ||null,
-        sortBy || null,
-        sortOrder || null
-    ]
-    return query ( sql,params)
-        .then(function(result){
-            const rows = result.rows
-            if(rows.length==0){
-                throw new Error('No sale order summary found')
-            }
-            return rows
-        })
-}
 
 module.exports.retrievePopularCategories=function retrievePopularCategories(){
     const sql = 'SELECT * FROM get_popular_categories()'
@@ -68,6 +35,17 @@ module.exports.retrieveTop10SellingProducts= function retrieveTop10SellingProduc
     return query(sql,[limit])
         .then(result=>result.rows)
 
+} 
+
+module.exports.getAgeGroupSpending = function(gender,minTotalSpending,minMemberTotalSpending,sortBy,sortOrder){
+   const sql = 'SELECT * FROM get_sale_order_summary($1,$2,$3,$4,$5)'
+   return query(sql,[gender,minTotalSpending,minMemberTotalSpending,sortBy,sortOrder])
+    .then(function(result){
+        result=>result.rows
+        console.log(result)
+        return result.rows
+    })
 }
+
 
 

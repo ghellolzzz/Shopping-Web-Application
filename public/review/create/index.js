@@ -85,15 +85,18 @@ window.addEventListener('DOMContentLoaded', function () {
     form.onsubmit = function (e) {
         e.preventDefault(); 
 
-        const productId = form.querySelector('fieldset input[name=productId]').value;
-        const rating = form.querySelector('fieldset input[name=rating]').value;
-        const reviewText = form.querySelector('fieldset textarea[name=reviewText]').value;
+        //input values from the form
+        const productId = form.querySelector('fieldset input[name=productId]').value
+        const rating = form.querySelector('fieldset input[name=rating]').value
+        const reviewText = form.querySelector('fieldset textarea[name=reviewText]').value
 
-        const allInput = form.querySelectorAll('input, textarea, button[type=submit]');
+
+        const allInput = form.querySelectorAll('input, textarea, button[type=submit]')
         
 
         const token = localStorage.getItem('token');
 
+        //if non of the fields are filled up
         if(!productId||!rating||!reviewText){
             alert('Fill up the required fields!')
             return
@@ -105,36 +108,37 @@ window.addEventListener('DOMContentLoaded', function () {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                product_id: parseInt(productId),   // assuming it's an integer
+                product_id: parseInt(productId), 
                 rating: parseInt(rating),
                 review_text: reviewText
             }),
         })
             .then(function (response) {
-                if (response.status !== 201) return response.json();
+                if (response.status !== 201){
+                    return response.json()
+                }
 
-                // If successful:
                 allInput.forEach((input) => {
-                    if (input.type !== 'submit') input.value = '';
+                    if (input.type !== 'submit') input.value = ''
                 });
-                document.querySelector('#review-product-id').textContent = '';
-                alert(` Review created for product ${productId}!`);
-                return null;
+                document.querySelector('#review-product-id').textContent = ''
+                alert(` Review created for product ${productId}!`)
+                return null
             })
             .then(function (body) {
                 if (!body) return;
-                alert(` ${body.error}`);
+                alert(` ${body.error}`)
             })
             .catch(function (err) {
-                console.error(" Fetch failed:", err);
-                alert(" Something went wrong.");
+                console.error(" Fetch failed:", err)
+                alert(" Something went wrong.")
             })
             .finally(function () {
-                // Re-enable inputs
+                //renabling all form inputs and buttons
                 allInput.forEach((input) => {
-                    input.disabled = false;
-                });
-            });
+                    input.disabled = false
+                })
+            })
     };
 });
 

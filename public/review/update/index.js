@@ -17,6 +17,7 @@ window.addEventListener('DOMContentLoaded', function () {
         const rating =form.querySelector('select[name=rating]').value
         const reviewText=form.querySelector('textarea[name=reviewText]').value
 
+        //if any of the fields are not filled up
         if(!rating || !reviewText){
             alert('Please fill up all the fields')
             return

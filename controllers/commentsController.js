@@ -36,6 +36,7 @@ module.exports.getComments = function(req,res){
     
 }
 
+//deleting comment
 module.exports.deleteComment = function(req,res){
     const memberId =req.user.memberId
     const commentId= parseInt(req.params.commentId)

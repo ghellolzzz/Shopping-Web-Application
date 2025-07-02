@@ -21,113 +21,47 @@
         You can change the section code here to modify the layout or content 
         of the sales order summary as needed.
         -->
-        <div class="instructions">
-            <strong>How to Use:</strong>
-            <ul>
-                <li>Use the filter form below to search sales data based on gender, product type, age range, and date range.</li>
-                <li>Select how you want the results to be sorted: by total spent, order count, or latest order.</li>
-                <li>Click the <strong>Search</strong> button to retrieve and display the summary in the table.</li>
-                <li>The table will show each customer's summary, including total orders and amount spent.</li>
-                <li>Available Categories to filter on:
-                    <ul>
-                        <li>Electronics</li>
-                        <li>Furniture</li>
-                        <li>Kitchenware</li>
-                        <li>Groceries</li>
-                        <li>Home Decor</li>
-                        <li>Glassware</li>
-                        <li>Toys</li>
-                        <li>Home Goods</li>
-                        <li>Accessories</li>
-                        <li>Bags</li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
+
+        <h1>Age Group Spending</h1>
+
+<form id="age-group-form">
+    <label>Gender:</label>
+    <input type="radio" name="gender" value="M" checked> Male
+    <input type="radio" name="gender" value="F"> Female
+
+    <label>Min Total Spending:</label>
+    <input type="number" id="min-total-spending" />
+
+    <label>Min Member Total Spending:</label>
+    <input type="number" id="min-member-spending" />
+
+    <label>Sort By:</label>
+    <select id="age-sort-by">
+        <option value="total_spending">Total Spending</option>
+        <option value="num_members">No. of Members</option>
+    </select>
+
+    <label>Sort Order:</label>
+    <select id="age-sort-order">
+        <option value="DESC">Descending</option>
+        <option value="ASC">Ascending</option>
+    </select>
+
+    <button type="button" onclick="fetchAgeGroupSpending()">Search</button>
+</form>
+
+<table id="age-group-table" border="1">
+    <thead>
+        <tr>
+            <th>Age Group</th>
+            <th>Total Spending</th>
+            <th>No. of Members</th>
+        </tr>
+    </thead>
+    <tbody>
         
-        <h1>Sales Order Summary</h1>
-        <div>
-            <form id="filter-form" class="search">
-                <!--
-                You can add form-related code here, including HTML form elements such as <form>, <input>, <label>, <button>, etc., 
-                to create a suitable user input interface. 
-                -->
-
-                <label>
-                    Gender:
-                    <select name="p_gender">
-                        <option value ="">All</option>
-                        <option value ="M">Male</option>
-                        <option value = "F">Female</option>
-                    </select>
-                </label>
-
-                <label>
-                    Product Type:
-                    <input type ="text" name="p_product_type" placeholder="e.g. Electronics"/>
-                </label>
-
-                <label>
-                    Min Age:
-                    <input type ="number" name = "p_min_age" min = "0"/>
-
-                </label>
-
-                <label>
-                    Max Age:
-                    <input type ="number" name ="p_max_age" min ="0"/>
-
-                </label>
-
-                <label>
-                    Start Date:
-                    <input type ="date" name ="p_start_date"/>
-                </label>
-
-                <label>
-                    End Date:
-                    <input type="date" name ="p_end_date"/>
-                </label>
-
-                <label>
-                    Sort By:
-                <select name="p_sort_by">
-                    <option value="total_spent">Total Spent</option>
-                    <option value="order_count">Order Count</option>
-                    <option value="latest_order">Latest Order</option>
-                </select>
-                </label>
-
-                <label>
-                Sort Order:
-                <select name="p_sort_order">
-                    <option value="DESC">Descending</option>
-                    <option value="ASC">Ascending</option>
-                </select>
-                </label>
-                
-                <button type="submit">Search</button>
-            </form>
-        </div>
-        <h1>Sale Orders Table</h1>
-        <table id ="sales-table" border="1">
-            <!--             
-            You can add table code here to display structured data in rows and columns.
-            -->
-            <thead>
-                <tr>
-                    <th>Username</th>
-                    <th>Gender</th>
-                    <th>Age Group</th>
-                    <th>Total Orders</th>
-                    <th>Total Quantity</th>
-                    <th>Total Spent</th>
-                    <th>Latest Order</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Data rows are inserted here -->
-        </table>
+    </tbody>
+</table>
 
         <h2>Sales Charts</h2>
 

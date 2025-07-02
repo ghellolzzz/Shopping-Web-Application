@@ -3,18 +3,18 @@
 
 window.addEventListener('DOMContentLoaded', function () {
 
-    const token = localStorage.getItem('token');
-    const reviewId = localStorage.getItem('reviewId');
+    const token = localStorage.getItem('token')
+    const reviewId = localStorage.getItem('reviewId')
 
 
-    const form = document.querySelector('form'); // Only have 1 form in this HTML
+    const form = document.querySelector('form') 
     form.querySelector('input[name=reviewId]').value = reviewId;
 
     form.onsubmit=function(e){
         e.preventDefault()
         
         const reviewId=form.querySelector('input[name=reviewId]').value
-        
+        //sending delete request
         fetch(`/reviews/${reviewId}`,{
             method:'DELETE',
             headers:{
