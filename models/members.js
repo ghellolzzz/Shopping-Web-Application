@@ -42,7 +42,6 @@ module.exports.getAgeGroupSpending = function(gender,minTotalSpending,minMemberT
    return query(sql,[gender,minTotalSpending,minMemberTotalSpending,sortBy,sortOrder])
     .then(function(result){
         result=>result.rows
-        console.log(result)
         return result.rows
     })
 }

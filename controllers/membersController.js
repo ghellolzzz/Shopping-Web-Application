@@ -114,7 +114,7 @@ module.exports.getAgeGroupSpending=function(req,res){
     return memberModel.getAgeGroupSpending(gender||null,minTotalSpending||null,minMemberTotalSpending||null,sortBy,sortOrder)
         .then(function(data){
             res.json(data)
-          console.log("Summary from DB:", data)
+      
         })
         .catch(function(error){
             console.error(error)
