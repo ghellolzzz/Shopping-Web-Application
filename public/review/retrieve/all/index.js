@@ -40,21 +40,20 @@ function fetchUserReviews() {
 				`;
 
 				reviewDiv.querySelector('.update-button').addEventListener('click', function() {
-					localStorage.setItem("reviewId", review.id);
-					window.location.href = `/review/update`;
+					localStorage.setItem("reviewId", review.id)
+					window.location.href = `/review/update`
 				});
 
 				reviewDiv.querySelector('.delete-button').addEventListener('click', function() {
-					localStorage.setItem("reviewId", review.id);
-					window.location.href = `/review/delete`;
-				});
+					localStorage.setItem("reviewId", review.id)
+					window.location.href = `/review/delete`
+				})
 				
-
-				reviewContainerDiv.appendChild(reviewDiv);
+				reviewContainerDiv.appendChild(reviewDiv)
 			});
 		})
 		.catch(function (error) {
-			console.error(error);
+			console.error(error)
 		});
 }
 
@@ -62,6 +61,6 @@ document.addEventListener('DOMContentLoaded', function () {
 	fetchUserReviews()
 		.catch(function (error) {
 			// Handle error
-			console.error(error);
+			console.error(error)
 		});
 });
