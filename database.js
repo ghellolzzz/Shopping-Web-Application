@@ -12,6 +12,8 @@ const pool = new pg.Pool({
     max: process.env.DB_CONNECTION_LIMIT,
 });
 
+console.log('DB_PASSWORD:', typeof process.env.DB_PASSWORD, process.env.DB_PASSWORD);
+
 // Monkey patch .query(...) method to console log all queries before executing it
 // For debugging purpose
 const oldQuery = pool.query;

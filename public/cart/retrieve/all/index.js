@@ -25,6 +25,7 @@ function fetchCartItems(token) {
         .then(function (body) {
             if (body.error) throw new Error(body.error);
             const cartItems = body.cartItems;
+            console.log(cartItems)
             const tbody = document.querySelector("#cart-items-tbody");
             cartItems.forEach(function (cartItem) {
                 const row = document.createElement("tr");
@@ -41,7 +42,7 @@ function fetchCartItems(token) {
 
                 descriptionCell.textContent = cartItem.product.description;
                 countryCell.textContent = cartItem.product.country;
-                unitPriceCell.textContent = cartItem.product.unitPrice;                
+                unitPriceCell.textContent = cartItem.product.unitPrice;
                 updateButtonCell.appendChild(updateButton);
                 deleteButtonCell.appendChild(deleteButton);
 
@@ -61,13 +62,14 @@ function fetchCartItems(token) {
 
                 // Add event listener to updateButton
                 updateButton.addEventListener("click", function () {
+
                     const updatedQuantity = quantityInput.value;
                     const updatedCartItem = {
                         quantity: Number(updatedQuantity),
                         productId: cartItem.productId // Add the missing value for 'productId'
                     };
 
-                    fetch('/carts', {
+                    fetch(`/carts/${cartItem.productId}`, {
                         method: 'PUT',
                         headers: {
                             'Content-Type': 'application/json',
@@ -76,6 +78,15 @@ function fetchCartItems(token) {
                         body: JSON.stringify(updatedCartItem)
                     })
                         .then(function (response) {
+                            if (!response.ok) {
+                                return response.json().then(body => {
+                                    throw new Error(body.error || "Failed to update cart");
+                                });
+                            }
+                            return response.json(); // Optional: if your backend returns JSON
+                        })
+                        .then(function (response) {
+                            alert("Quantity updated!");
                             location.reload();
                             // return response.json();
                         })
@@ -84,6 +95,32 @@ function fetchCartItems(token) {
                         })
                         .catch(function (error) {
                             console.error(error);
+                            alert(error.message)
+                        });
+                });
+
+                // Delete button
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", function () {
+                    if (!confirm("Are you sure you want to delete this item?")) {
+                        return;
+                    }
+                    fetch(`/carts/${cartItem.productId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    })
+                        .then(response => {
+                            if (!response.ok) throw new Error("Delete failed");
+                            // Remove row
+                            row.remove();
+                            // Refresh cart summary
+                            return fetchCartSummary(token);
+                        })
+                        .catch(error => {
+                            console.error(error);
+                            alert("Delete failed: " + error.message);
                         });
                 });
 
@@ -104,6 +141,8 @@ function fetchCartItems(token) {
 }
 
 function fetchCartSummary(token) {
+    const cartSummaryDiv = document.querySelector("#cart-summary");
+    cartSummaryDiv.innerHTML = "";
     return fetch('/carts/summary', {
         headers: {
             Authorization: `Bearer ${token}`
@@ -122,21 +161,30 @@ function fetchCartSummary(token) {
             const cartSummaryValue1 = document.createElement("span");
             cartSummaryValue1.textContent = cartSummary.totalQuantity;
             cartSummaryValue1.classList.add("value");
-            const cartSummaryLabel2 = document.createElement("label");
-            cartSummaryLabel2.textContent = "Total Checkout Price: ";
-            cartSummaryLabel2.classList.add("label");
-            const cartSummaryValue2 = document.createElement("span");
-            cartSummaryValue2.textContent = cartSummary.totalPrice;
-            cartSummaryValue2.classList.add("value");
+            const labelOriginalPrice = document.createElement("label");
+            labelOriginalPrice.textContent = "Total Checkout price: "
+            labelOriginalPrice.classList.add("label")
+            const valueOriginalPrice = document.createElement("span")
+            valueOriginalPrice.textContent = `$${cartSummary.originalTotalPrice}`
+            valueOriginalPrice.classList.add("value")
+            const discountNotice = document.createElement("p");
+            discountNotice.textContent = "💡 Discounts will be applied at checkout.";
+            discountNotice.classList.add("discount-notice");
 
-            cartSummaryDiv.appendChild(cartSummaryLabel1);
-            cartSummaryDiv.appendChild(cartSummaryValue1);
-            cartSummaryDiv.appendChild(document.createElement("br"));
-            cartSummaryDiv.appendChild(cartSummaryLabel2);
-            cartSummaryDiv.appendChild(cartSummaryValue2);
+
+
+            cartSummaryDiv.appendChild(cartSummaryLabel1)
+            cartSummaryDiv.appendChild(cartSummaryValue1)
+            cartSummaryDiv.appendChild(document.createElement("br"))
+            cartSummaryDiv.appendChild(labelOriginalPrice)
+            cartSummaryDiv.appendChild(valueOriginalPrice)
+            cartSummaryDiv.appendChild(discountNotice)
+        
+           
+
+          
         })
         .catch(function (error) {
-            console.error(error);
+            console.error(error)
         });
 }
-

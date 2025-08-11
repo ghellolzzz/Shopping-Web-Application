@@ -6,13 +6,20 @@
     <link href="/index.css" rel="stylesheet" />
     <script src="../auth.js" defer></script>
     <script src="../header.js" defer></script>
+    <script src="../checkout/index.js" defer ></script>
 </head>
 
 <body>
     <div id="header-container"></div>
-    <section style="height: auto">
+    <section style="height: auto; padding: 20px">
         <div>
-            <h1>This is the main page for you to implement checkout</h1>
+            <h1>Checkout Summary</h1>
+            <div id="cart-items"></div>
+            <hr/>
+            <div id ="summary"></div>
+            <div id="tips" style="color:green;margin-top:10px;"></div>
+            <button id ="place-order-btn">Place Order</button>
+            <div id="orderMessage" style="margin-top: 1em; color: green;"></div>
         </div>
     </section>
 </body>
