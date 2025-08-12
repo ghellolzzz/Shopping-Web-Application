@@ -3,25 +3,25 @@ const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 // Change the mode to 'insert', 'update', or 'delete', or 'createOne'
-const MODE = 'insert'
+const MODE = 'createOne'
 
 // Used when MODE === 'createOne'
 const NEW_DISCOUNT = {
-  productId: 8,       // Or null for total discount
+  productId: 1,       // Or null for total discount
   type: "quantity",   // or "total"
   threshold: 3,
   discountRate: 0.2
 }
 
 // Used when MODE === 'update'
-const DISCOUNT_ID_TO_UPDATE = 2
+const DISCOUNT_ID_TO_UPDATE = 9
 const UPDATED_DATA = {
-  threshold: 10,
+  threshold: 2,
   discountRate: 0.30
 };
 
 // Used when MODE === 'delete'
-const DISCOUNT_ID_TO_DELETE = 3;
+const DISCOUNT_ID_TO_DELETE = 9;
 
 async function insertAllDiscounts() {
   await prisma.productDiscount.deleteMany()
