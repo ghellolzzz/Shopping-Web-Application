@@ -3,25 +3,25 @@ const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 // Change the mode to 'insert', 'update', or 'delete', or 'createOne'
-const MODE = 'createOne'
+const MODE = 'delete'
 
 // Used when MODE === 'createOne'
-const NEW_DISCOUNT = {
-  productId: 1,       // Or null for total discount
+const newDiscount = {
+  productId: 9,       // Or null for total discount
   type: "quantity",   // or "total"
   threshold: 3,
   discountRate: 0.2
 }
 
 // Used when MODE === 'update'
-const DISCOUNT_ID_TO_UPDATE = 9
-const UPDATED_DATA = {
-  threshold: 2,
+const discountid_toUpdate = 19
+const updatedDiscount = {
+  threshold: 5,
   discountRate: 0.30
 };
 
 // Used when MODE === 'delete'
-const DISCOUNT_ID_TO_DELETE = 9;
+const discountid_toDelete = 19;
 
 async function insertAllDiscounts() {
   await prisma.productDiscount.deleteMany()
@@ -44,15 +44,15 @@ async function insertAllDiscounts() {
     ],
   });
 
-  console.log("All discounts inserted.");
+  console.log("All discounts inserted.")
 }
 
 async function createSingleDiscount(data) {
   try {
-    const created = await prisma.productDiscount.create({ data });
+    const created = await prisma.productDiscount.create({ data })
     console.log("Created new discount:", created);
   } catch (error) {
-    console.error("Failed to create discount:", error.message);
+    console.error("Failed to create discount:", error.message)
   }
 }
 
@@ -83,12 +83,12 @@ async function main() {
   if (MODE === 'insert') {
     await insertAllDiscounts();
   } else if (MODE === 'update') {
-    await updateDiscountById(DISCOUNT_ID_TO_UPDATE, UPDATED_DATA)
+    await updateDiscountById(discountid_toUpdate,updatedDiscount)
   } else if (MODE === 'delete') {
-    await deleteDiscountById(DISCOUNT_ID_TO_DELETE)
+    await deleteDiscountById(discountid_toDelete)
   }
   else if (MODE === 'createOne') {
-    await createSingleDiscount(NEW_DISCOUNT);
+    await createSingleDiscount(newDiscount)
   }
   else {
     console.log("Invalid MODE. Use 'insert', 'update', or 'delete'.")
@@ -101,5 +101,5 @@ main()
     process.exit(1)
   })
   .finally(() => {
-    prisma.$disconnect();
+    prisma.$disconnect()
   });

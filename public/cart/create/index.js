@@ -1,16 +1,16 @@
 window.addEventListener('DOMContentLoaded', function () {
-    const token = localStorage.getItem("token");
-    const cartProductId = localStorage.getItem("cartProductId");
+    const token = localStorage.getItem("token")
+    const cartProductId = localStorage.getItem("cartProductId")
 
-    const productIdInput = document.querySelector("input[name='productId']");
+    const productIdInput = document.querySelector("input[name='productId']")
     productIdInput.value = cartProductId;
 
     const form = this.document.querySelector("form");
     form.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        const productId = Number(document.querySelector("input[name='productId']").value);
-        const quantity = Number(document.querySelector("input[name='quantity']").value);
+        const productId = Number(document.querySelector("input[name='productId']").value)
+        const quantity = Number(document.querySelector("input[name='quantity']").value)
 
          fetch('/carts/create', {
             method: 'POST',

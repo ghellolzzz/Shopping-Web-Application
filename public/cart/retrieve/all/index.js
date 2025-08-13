@@ -152,7 +152,7 @@ function fetchCartSummary(token) {
             return response.json();
         })
         .then(function (body) {
-            if (body.error) throw new Error(body.error);
+            if (body.error) throw new Error(body.error)
             const cartSummary = body.cartSummary;
             const cartSummaryDiv = document.querySelector("#cart-summary");
             const cartSummaryLabel1 = document.createElement("label");
@@ -168,8 +168,8 @@ function fetchCartSummary(token) {
             valueOriginalPrice.textContent = `$${cartSummary.originalTotalPrice}`
             valueOriginalPrice.classList.add("value")
             const discountNotice = document.createElement("p");
-            discountNotice.textContent = "💡 Discounts will be applied at checkout.";
-            discountNotice.classList.add("discount-notice");
+            discountNotice.textContent = "💡 Discounts will be applied at checkout."
+            discountNotice.classList.add("discount-notice")
 
 
 

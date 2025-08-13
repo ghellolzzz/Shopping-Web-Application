@@ -4,8 +4,8 @@ const cartModel = require('../models/carts');
 
 
 module.exports.createCartItems = function(req, res) {
-  const memberId = req.user.memberId;  // logged-in member ID
-  const { productId, quantity } = req.body;
+  const memberId = req.user.memberId  
+  const { productId, quantity } = req.body
 
   cartModel.create(memberId, productId, quantity)
     .then(result => res.json({ message: "Item added to cart", data: result }))
@@ -16,8 +16,8 @@ module.exports.createCartItems = function(req, res) {
 }
 
 module.exports.updateCartItems = function(req, res) {
-  const memberId = req.user.memberId;
-  const productId =req.body.productId;
+  const memberId = req.user.memberId
+  const productId =req.body.productId
   const quantity=req.body.quantity
 
   if(quantity<1){
@@ -33,8 +33,8 @@ module.exports.updateCartItems = function(req, res) {
 }
 
 module.exports.deleteCartItems = function(req, res) {
-  const memberId = req.user.memberId;
-  const productId = parseInt(req.params.productId);
+  const memberId = req.user.memberId
+  const productId = parseInt(req.params.productId)
 
   cartModel.delete(memberId, productId)
     .then(() => res.json({ message: "Item deleted from cart" }))
@@ -42,7 +42,7 @@ module.exports.deleteCartItems = function(req, res) {
 }
 
 module.exports.retrieveCartItems = function(req, res) {
-  const memberId = req.user.memberId;
+  const memberId = req.user.memberId
 
   cartModel.retrieveAll(memberId)
     .then(cartItems => res.json({cartItems}))
@@ -53,7 +53,7 @@ module.exports.retrieveCartItems = function(req, res) {
 }
 
 module.exports.getCartSummary = function(req, res) {
-  const memberId = req.user.memberId;
+  const memberId = req.user.memberId
 
   cartModel.getSummary(memberId)
     .then(summary =>res.json({ cartSummary: summary }) )
@@ -65,7 +65,7 @@ module.exports.getCartSummary = function(req, res) {
 
 
 module.exports.placeOrder = function(req, res) {
-  const memberId = req.user.memberId;
+  const memberId = req.user.memberId
   
 
    return cartModel.placeOrder(memberId)
@@ -86,6 +86,6 @@ module.exports.placeOrder = function(req, res) {
         })
         .catch(error => {
             console.error(error);
-           res.status(500).json({ error: error.message });
+           res.status(500).json({ error: error.message })
        });
 }

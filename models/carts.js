@@ -9,13 +9,15 @@ module.exports.create = function create(memberId, productId, quantity) {
   return prisma.cart.findUnique({
     where: { memberId: parseInt(memberId) }
   }).then(cart => {
+    //create a new cart if member dont have
     if (!cart) {
       return prisma.cart.create({
         data: { memberId: parseInt(memberId) }
-      });
+      })
     }
     return cart;
   }).then(cart => {
+    //add product to the cart
     return prisma.cartItem.create({
       data: {
         cartId: cart.id,
@@ -26,18 +28,18 @@ module.exports.create = function create(memberId, productId, quantity) {
   }).catch(error => {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === "P2002") {
-        throw new Error("The item is already in the cart");
+        throw new Error("The item is already in the cart")
       }
     }
-    throw error;
-  });
-};
+    throw error
+  })
+}
 
 module.exports.updateQuantity = function updateQuantity(memberId, productId, quantity) {
   return prisma.cart.findUnique({
     where: { memberId: parseInt(memberId) }
   }).then(cart => {
-    if (!cart) throw new Error("Cart not found for member");
+    if (!cart) throw new Error("Cart not found for member")
 
     return prisma.cartItem.update({
       where: {
@@ -53,18 +55,18 @@ module.exports.updateQuantity = function updateQuantity(memberId, productId, qua
   }).catch(error => {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === "P2025") {
-        throw new Error("Cart item not found");
+        throw new Error("Cart item not found")
       }
     }
-    throw error;
-  });
-};
+    throw error
+  })
+}
 
 module.exports.delete = function deleteItem(memberId, productId) {
   return prisma.cart.findUnique({
     where: { memberId: parseInt(memberId) }
   }).then(cart => {
-    if (!cart) throw new Error("Cart not found for member");
+    if (!cart) throw new Error("Cart not found for member")
 
     return prisma.cartItem.delete({
       where: {
@@ -77,42 +79,45 @@ module.exports.delete = function deleteItem(memberId, productId) {
   }).catch(error => {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === "P2025") {
-        throw new Error("Cart item not found");
+        throw new Error("Cart item not found")
       }
-      throw error;
+      throw error
     }
-  });
-};
+  })
+}
 
 module.exports.retrieveAll = function retrieveAll(memberId) {
   return prisma.cart.findUnique({
     where: { memberId: parseInt(memberId) }
   }).then(cart => {
-    if (!cart) return [];
+    //if cart doesnt exist, empty array will be returned
+    if (!cart) return []
     console.log
 
     return prisma.cartItem.findMany({
       where: { cartId: cart.id },
       include: { product: true }
-    });
-  });
-};
+    })
+  })
+}
 
 module.exports.getSummary = function getSummary(memberId) {
-  memberId = parseInt(memberId);
+  memberId = parseInt(memberId)
 
   return prisma.cart.findUnique({
     where: { memberId: memberId }
   }).then(cart => {
     if (!cart) return null;
-
+    //getting all the items in the cart with its own corresponding product details
     return prisma.cartItem.findMany({
       where: { cartId: cart.id },
       include: { product: true }
-    });
+    })
   }).then(items => {
+    //get all product-level( quantity discounts)
     return prisma.productDiscount.findMany({ where: { type: 'quantity' } })
       .then(quantityDiscounts => {
+        //get all cart-level(total discounts)
         return prisma.productDiscount.findMany({ where: { type: 'total' } })
           .then(totalDiscounts => {
             let totalPrice = 0;
@@ -121,14 +126,14 @@ module.exports.getSummary = function getSummary(memberId) {
             let discountTips = [];
             let appliedDiscounts = [];
             let originalTotalPrice = 0;
-
+            //calculating original total price
             for (let item of items) {
               const basePrice = parseFloat(item.product.unitPrice);
               const quantity = item.quantity;
               const subtotal = basePrice * quantity;
               originalTotalPrice += subtotal;
             }
-
+            //applying product-level quantity discounts
             for (let item of items) {
               const basePrice = parseFloat(item.product.unitPrice);
               const quantity = item.quantity;
@@ -145,6 +150,7 @@ module.exports.getSummary = function getSummary(memberId) {
                   appliedDiscount = d.discountRate;
                   bestDiscount = d;
                 } else {
+                  //discount tips
                   const needed = d.threshold - quantity;
                   discountTips.push(
                     `Buy ${needed} more of "${item.product.name}" to get ${d.discountRate * 100}% off`
@@ -152,32 +158,32 @@ module.exports.getSummary = function getSummary(memberId) {
                   break;
                 }
               }
-
+              //recording applied discount
               if (bestDiscount) {
                 appliedDiscounts.push(
                   `Product "${item.product.name}": ${bestDiscount.discountRate * 100}% off for buying ${bestDiscount.threshold}+`
                 );
               }
-
-              const discountedSubtotal = subtotal * (1 - appliedDiscount);
+              //applying the discount to subtotal
+              const discountedSubtotal = subtotal * (1 - appliedDiscount)
               totalPrice += discountedSubtotal;
-              discountAmount += subtotal - discountedSubtotal;
-              totalQuantity += quantity;
+              discountAmount += subtotal - discountedSubtotal
+              totalQuantity += quantity
             }
 
             const eligibleCartDiscounts = totalDiscounts
               .filter(d => totalPrice >= d.threshold)
-              .sort((a, b) => b.threshold - a.threshold);
+              .sort((a, b) => b.threshold - a.threshold)
 
-            const cartDiscountRate = eligibleCartDiscounts.length > 0 ? eligibleCartDiscounts[0].discountRate : 0;
+            const cartDiscountRate = eligibleCartDiscounts.length > 0 ? eligibleCartDiscounts[0].discountRate : 0
 
             if (cartDiscountRate > 0) {
-              appliedDiscounts.push(` ${cartDiscountRate * 100}% off on total price`);
+              appliedDiscounts.push(` ${cartDiscountRate * 100}% off on total price`)
             }
             const cartLevelDiscount = totalPrice * cartDiscountRate;
-            totalPrice -= cartLevelDiscount;
-            discountAmount += cartLevelDiscount;
-
+            totalPrice -= cartLevelDiscount
+            discountAmount += cartLevelDiscount
+            //suggesting next-cart level discounts
             const nextCartDiscount = totalDiscounts
               .filter(d => totalPrice < d.threshold)
               .sort((a, b) => a.threshold - b.threshold)[0];
@@ -203,8 +209,8 @@ module.exports.getSummary = function getSummary(memberId) {
           });
       });
   }).catch(err => {
-    console.error(err);
-    throw err;
+    console.error(err)
+    throw err
   });
 };
 
@@ -218,7 +224,7 @@ module.exports.placeOrder = function placeOrder(memberId) {
         })
         .then(cart => {
             if (!cart) return [];
-            
+            //finding all the remaining items in the cart(items that couldnt be ordered)
             return prisma.cartItem.findMany({
                 where: { cartId: cart.id },
                 select: {

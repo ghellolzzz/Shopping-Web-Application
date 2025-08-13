@@ -3,14 +3,14 @@ window.addEventListener('DOMContentLoaded', function () {
   let cartSummaryGlobal = null;
 
   if (!token) {
-    alert("Please login to access checkout page");
+    alert("Please login to access checkout page")
     return;
   }
 
-  const cartDiv = document.getElementById("cart-items");
-  const summaryDiv = document.getElementById("summary");
-  const tipsDiv = document.getElementById("tips");
-  const msgDiv = document.getElementById("orderMessage");
+  const cartDiv = document.getElementById("cart-items")
+  const summaryDiv = document.getElementById("summary")
+  const tipsDiv = document.getElementById("tips")
+  const msgDiv = document.getElementById("orderMessage")
 
   function loadCartSummary() {
     fetch("/carts/summary", {
@@ -22,16 +22,16 @@ window.addEventListener('DOMContentLoaded', function () {
       .then(data => {
         const cartSummary = data.cartSummary;
         cartSummaryGlobal = cartSummary;
-
+        //Display cart items or empty message
         if (cartSummary.items && cartSummary.items.length > 0) {
           cartDiv.innerHTML = "<h3>Cart Items:</h3><ul>" +
             cartSummary.items.map(item =>
               `<li>${item.product.name} x ${item.quantity} = $${item.subtotal}</li>`
             ).join("") + "</ul>";
         } else {
-          cartDiv.innerHTML = "<p><em>Your cart is empty!</em></p>";
+          cartDiv.innerHTML = "<p><em>Your cart is empty!</em></p>"
         }
-
+        //display order summary
         summaryDiv.innerHTML = `
           <h3>💰 Order Summary</h3>
           <p><strong>Total Quantity:</strong> ${cartSummary.totalQuantity}</p>
@@ -39,26 +39,26 @@ window.addEventListener('DOMContentLoaded', function () {
           <p><strong>Discount Applied:</strong> -$${cartSummary.discountApplied}</p>
           <p><strong>Total Price After Discount:</strong> <strong style="color:green">$${cartSummary.totalPrice}</strong></p>
         `;
-
+        //show applied discounts
         if (cartSummary.appliedDiscounts && cartSummary.appliedDiscounts.length > 0) {
           summaryDiv.innerHTML += "<p><strong>Discounts Applied:</strong><ul>" +
-            cartSummary.appliedDiscounts.map(d => `<li>${d}</li>`).join("") + "</ul></p>";
+            cartSummary.appliedDiscounts.map(d => `<li>${d}</li>`).join("") + "</ul></p>"
         }
-
+        //shows discount tips if any
         if (cartSummary.discountTips && cartSummary.discountTips.length > 0) {
           tipsDiv.innerHTML = "<strong>💡 Discount Tips:</strong><ul>" +
-            cartSummary.discountTips.map(tip => `<li>${tip}</li>`).join('') + "</ul>";
+            cartSummary.discountTips.map(tip => `<li>${tip}</li>`).join('') + "</ul>"
         }
       })
       .catch(err => {
-        console.error("Error loading cart summary:", err);
-        cartDiv.innerHTML = "<p>Error loading cart data.</p>";
+        console.error("Error loading cart summary:", err)
+        cartDiv.innerHTML = "<p>Start shopping!</p>"
       });
   }
 
-  // Initial load
-  loadCartSummary();
 
+  loadCartSummary();
+  //event handler for placing order button
   document.getElementById('place-order-btn').addEventListener('click', async function () {
     if (!token) {
       alert("Please login to place order");
@@ -81,7 +81,7 @@ window.addEventListener('DOMContentLoaded', function () {
       })
 
       const data = await response.json()
-
+      //handle partial success (some items skipped due to stock limits)
       if (!response.ok) {
         msgDiv.style.color = "orange"
         msgDiv.textContent = data.error || data.message || "Order placed partially."
