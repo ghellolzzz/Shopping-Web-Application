@@ -5,7 +5,12 @@ const cartModel = require('../models/carts');
 
 module.exports.createCartItems = function(req, res) {
   const memberId = req.user.memberId  
-  const { productId, quantity } = req.body
+  const productId = req.body.productId
+  const quantity = req.body.quantity
+
+  if(quantity<1){
+    return res.status(400).json({error:"The quantity must be greater than 0!"})
+  }
 
   cartModel.create(memberId, productId, quantity)
     .then(result => res.json({ message: "Item added to cart", data: result }))
