@@ -21,7 +21,7 @@ const updatedDiscount = {
 };
 
 // Used when MODE === 'delete'
-const discountid_toDelete = 19;
+const discountid_toDelete = 19
 
 async function insertAllDiscounts() {
   await prisma.productDiscount.deleteMany()
